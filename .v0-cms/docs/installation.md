@@ -1,26 +1,22 @@
 ---
 title: Installation
-description: Install components using the Fluen CLI, shadcn, or manual source.
+description: Install a component with the shadcn CLI or copy its source.
 status: published
 tags: [install]
 section: Basics
 order: 2
 ---
 
-## Install with the Fluen CLI
+## Install with the shadcn CLI
 
-Use the command shown on each component page to add a component to your project:
+Each free component has a registry URL. Run the command shown on its page:
 
 ```bash
-npx fluen add component-slug
+npx shadcn add https://fluen.dev/api/registry/<name>.json
 ```
 
-Review any dependency and license notices before accepting files into your application.
+The CLI writes `components/fluen/<name>.tsx` and `components/fluen/<name>.LICENSE`, and installs any listed dependencies. Your project needs a `components.json` file. Run `npx shadcn init` first if it has none.
 
-## Install with shadcn
+## Copy the source
 
-Each eligible free component is available through the Fluen registry endpoint. Use the shadcn install option on the component page to copy the exact command.
-
-## Manual installation
-
-Copy the source into your project and install the listed dependencies. Keep the accompanying license notice with the source.
+Open the Manual tab on a component page, copy the source into your project, and install the listed dependencies. Keep the MIT license file with the source.

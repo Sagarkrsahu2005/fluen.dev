@@ -14,11 +14,9 @@ const registrySchema = z.object({
   free: z.boolean().default(true),
   version: z.string().default('1.0.0'),
   license: z.string().min(1),
-  licenseNotice: z.string().optional(),
   source: z.string().min(1),
-  original: z.boolean().default(true),
-  preview: z.string().default('motion'),
-  installCount: z.number().int().nonnegative().default(0),
+  // Only true for code Fluen wrote. Third-party code is not accepted in the registry.
+  original: z.boolean().default(false),
   code: z.string().optional(),
   authorId: z.string().optional(),
   deletedAt: z.string().optional(),

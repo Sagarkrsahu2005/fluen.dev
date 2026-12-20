@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
-import { Marketplace } from '@/components/marketplace'
+import { Footer, MarketplaceHeader } from '@/components/marketplace'
 import { getPublishedCatalog } from '@/lib/catalog'
 
-export const metadata: Metadata = { title: 'Templates', description: 'Thoughtful full-page templates, ready to make your own.' }
+export const metadata: Metadata = { title: 'Templates', description: 'Templates are coming soon.' }
 
 export default async function TemplatesPage() {
-  return <Marketplace entries={await getPublishedCatalog()} initialType="Templates" />
+  return <div className="market-shell"><MarketplaceHeader entries={await getPublishedCatalog()} />
+    <main className="market-main coming-soon"><span className="market-overline"><i /> TEMPLATES</span><h1>Coming soon.</h1><p>No templates are published yet.</p></main>
+    <Footer />
+  </div>
 }

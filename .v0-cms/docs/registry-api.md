@@ -1,6 +1,6 @@
 ---
 title: Registry API
-description: Read the public shadcn-compatible Fluen registry.
+description: The shadcn-compatible JSON endpoints behind every install command.
 status: published
 tags: [api]
 section: Reference
@@ -9,8 +9,8 @@ order: 5
 
 ## Registry index
 
-The public registry index is available at [`/api/registry`](/api/registry). It returns the current eligible component items in the shadcn registry format.
+`GET /api/registry` returns every installable component in the [shadcn registry format](https://ui.shadcn.com/docs/registry). An item is installable when it is published, free, written by Fluen, MIT licensed, and has source.
 
 ## Registry item
 
-Fetch an individual item at [`/api/registry/{slug}`](/api/registry/kinetic-hero). Only published free components that pass the existing licensing checks are returned. Keep the response contract stable when building clients against this endpoint.
+`GET /api/registry/<name>.json` returns one item with two files: the component source and its MIT license. Each item lists its `dependencies` and, under `meta`, its license, source and version. Unknown or non-installable names return 404.

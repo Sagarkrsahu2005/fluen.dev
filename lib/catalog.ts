@@ -14,15 +14,18 @@ export type CatalogEntry = {
   license: string
   source: string
   original: boolean
-  preview: string
-  installCount: number
   date?: string
   skillContent?: string
 }
 
-export async function getPublishedCatalog(): Promise<CatalogEntry[]> {
-  const entries = await cms.getEntries('registry')
-  return entries.filter((entry) => entry.data.status === 'published' && !entry.data.deletedAt).map(({ slug, title, data }) => ({
+type RegistryRecord = Awaited<ReturnType<typeof cms.getEntries<'registry'>>>[number]
+
+export function isPublished(entry: RegistryRecord) {
+  return entry.data.status === 'published' && !entry.data.deletedAt
+}
+
+export function toCatalogEntry({ slug, title, data }: RegistryRecord): CatalogEntry {
+  return {
     slug,
     title,
     description: data.description,
@@ -36,9 +39,13 @@ export async function getPublishedCatalog(): Promise<CatalogEntry[]> {
     license: data.license,
     source: data.source,
     original: data.original,
-    preview: data.preview,
-    installCount: data.installCount,
     date: data.date,
     skillContent: data.type === 'skill' && data.free ? data.code : undefined,
-  }))
+  }
+}
+
+// Templates are hidden until a real one exists.
+export async function getPublishedCatalog(): Promise<CatalogEntry[]> {
+  const entries = await cms.getEntries('registry')
+  return entries.filter(isPublished).map(toCatalogEntry).filter((entry) => entry.type !== 'template')
 }
