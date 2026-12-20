@@ -3,6 +3,7 @@
 import { useRef, type ComponentType } from 'react'
 import { MagneticButton } from '@/registry/fluen/magnetic-button'
 import { BlurNavigation } from '@/registry/fluen/blur-navigation'
+import { TextReveal } from '@/registry/fluen/text-reveal'
 
 // One demo per registry component. `variant` is 'card' in the gallery and 'page' on the item page.
 // Demos use the real components with their default styles; they show placeholder shapes, not invented content.
@@ -26,7 +27,16 @@ function BlurNavigationDemo({ variant }: DemoProps) {
   )
 }
 
+function TextRevealDemo({ variant }: DemoProps) {
+  return (
+    <div className="demo-center demo-text">
+      <TextReveal as={variant === 'page' ? 'h2' : 'p'} text="Each word fades in once, when the text scrolls into view." />
+    </div>
+  )
+}
+
 export const demos: Record<string, ComponentType<DemoProps>> = {
   'magnetic-button': MagneticButtonDemo,
   'blur-navigation': BlurNavigationDemo,
+  'text-reveal': TextRevealDemo,
 }
