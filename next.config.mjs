@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // The registry API and item pages read component source from disk at request time.
+  // Content (.v0-cms) and component source (registry/fluen) are read from disk with fs, which the
+  // build cannot trace. Without this, Vercel functions ship without them and every lookup 404s.
   outputFileTracingIncludes: {
+    '/**/*': ['./.v0-cms/**/*'],
     '/api/registry/**': ['./registry/fluen/*.tsx'],
     '/components/**': ['./registry/fluen/*.tsx'],
   },

@@ -12,6 +12,11 @@ async function getComponent(slug: string) {
   return entry && isPublished(entry) && entry.data.type === 'component' ? entry : null
 }
 
+// Build every published component page ahead of time.
+export async function generateStaticParams() {
+  return (await getPublishedCatalog()).filter((entry) => entry.type === 'component').map((entry) => ({ slug: entry.slug }))
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entry = await getComponent((await params).slug)
   if (!entry) return { title: 'Not found' }
