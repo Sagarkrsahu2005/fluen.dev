@@ -15,4 +15,4 @@ Free components install with the shadcn CLI. Items marked Pro cannot be installe
 
 ## What your project needs
 
-React 18 or later, Node.js 20 or later, and a `components.json` file from `npx shadcn init`. A component's page lists any other dependencies.
+React 19 or later (components put their CSS in a `<style>` tag that React 19 hoists and dedupes), Node.js 20 or later, and a `components.json` file from `npx shadcn init`. A component's page lists any other dependencies.

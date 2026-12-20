@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The registry API and item pages read component source from disk at request time.
+  outputFileTracingIncludes: {
+    '/api/registry/**': ['./registry/fluen/*.tsx'],
+    '/components/**': ['./registry/fluen/*.tsx'],
+  },
   images: {
     unoptimized: true,
   },

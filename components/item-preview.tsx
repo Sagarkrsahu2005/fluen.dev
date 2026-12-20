@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { CatalogEntry } from '@/lib/catalog'
+import { demos } from '@/components/demos'
 
-// Live demos for registry components, keyed by slug. Each one renders the real component.
-export const demos: Record<string, ComponentType> = {}
+export { demos }
 
 // Mounts children the first time the box comes within 200px of the viewport, then keeps them.
 // The box has a fixed height in CSS, so mounting does not shift layout.
@@ -35,9 +35,9 @@ function skillExcerpt(entry: CatalogEntry) {
   return `---\nname: ${entry.slug}\ndescription: ${entry.description}\n---`
 }
 
-export function ItemPreview({ entry }: { entry: CatalogEntry }) {
+export function ItemPreview({ entry, variant = 'card' }: { entry: CatalogEntry; variant?: 'card' | 'page' }) {
   const Demo = demos[entry.slug]
-  if (Demo) return <LazyMount className="item-preview"><Demo /></LazyMount>
+  if (Demo) return <LazyMount className="item-preview"><Demo variant={variant} /></LazyMount>
   if (entry.type === 'skill') return <div className="item-preview item-preview-skill"><pre>{skillExcerpt(entry)}</pre></div>
   return <div className="item-preview item-preview-empty"><span>No preview</span></div>
 }

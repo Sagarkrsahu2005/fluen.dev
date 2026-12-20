@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "check:components": "node scripts/check-components.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "1.6.1",

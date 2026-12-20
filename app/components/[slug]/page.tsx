@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { ItemDetail } from '@/components/item-detail'
 import { getPublishedCatalog, isPublished, toCatalogEntry } from '@/lib/catalog'
 import { cms } from '@/lib/cms'
+import { readComponentSource } from '@/lib/component-source'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -23,5 +24,5 @@ export default async function ComponentDetailPage({ params }: Props) {
   if (!entry) notFound()
   const catalog = await getPublishedCatalog()
   const related = catalog.filter((item) => item.type === 'component' && item.slug !== slug && (item.category === entry.data.category || item.tags.some((tag) => entry.data.tags.includes(tag)))).slice(0, 3)
-  return <ItemDetail entry={toCatalogEntry(entry)} code={entry.data.free ? entry.data.code || null : null} related={related} catalog={catalog} />
+  return <ItemDetail entry={toCatalogEntry(entry)} code={entry.data.free && entry.data.original ? readComponentSource(slug) : null} related={related} catalog={catalog} />
 }

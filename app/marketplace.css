@@ -36,7 +36,6 @@
 .item-preview-skill { place-items: start; padding: 14px; }
 .item-preview-skill pre { margin: 0; color: var(--fg-muted); font: 11px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .item-preview-empty span { color: var(--muted); font: 11px var(--font-mono); }
-.item-preview-stage.is-light { background: var(--foreground); color: var(--background); }
 .item-preview-frame { display: grid; place-items: center; }
 
 /* Empty states and pagination. */
@@ -136,3 +135,32 @@
   .market-footer nav { order: 3; width: 100%; flex-wrap: wrap; gap: 8px 18px; }
   .market-footer nav a { font-size: 13px; }
 }
+
+/* Step 4: component demos */
+.demo-center { width: 100%; height: 100%; display: grid; place-items: center; padding: 16px; }
+.item-meta-grid { margin: 0; }
+.item-meta-grid > div { padding-right: 16px; border-right: 1px solid var(--line); }
+.item-meta-grid > div:last-child { border: 0; }
+.item-meta-grid dd { margin: 8px 0 0; color: var(--fg); font-size: 13px; }
+@media (max-width: 720px) { .item-meta-grid { grid-template-columns: 1fr; } .item-meta-grid > div { border-right: 0; } }
+.demo-wide { padding: 16px clamp(16px, 6%, 48px); }
+.demo-wide > * { width: 100%; max-width: 420px; }
+.demo-text { text-align: center; }
+.demo-text h2, .demo-text p { margin: 0; max-width: 22ch; color: var(--fg); font: 400 clamp(22px, 3vw, 34px)/1.15 var(--font-serif); letter-spacing: -0.02em; }
+.product-card-preview .demo-text p { font-size: 20px; }
+.demo-ticker-item { color: var(--fg-muted); font: 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.demo-scroll { position: relative; width: 100%; height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--surface-sunken); }
+.demo-scroll:focus-visible { outline-offset: -2px; }
+.demo-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; }
+.demo-nav-mark { font: 18px var(--font-serif); }
+.demo-nav nav { display: flex; gap: 14px; font-size: 13px; }
+.demo-nav nav a { color: var(--fg-muted); }
+.demo-hint { margin: 16px; color: var(--fg-subtle); font-size: 13px; }
+.demo-blocks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 16px 16px; }
+.demo-blocks span { height: 72px; background: var(--surface-raised); border: 1px solid var(--line); }
+.demo-blocks span:nth-child(3n + 1) { grid-column: span 2; background: color-mix(in srgb, var(--accent) 14%, var(--surface-raised)); }
+/* 360px: the install command scrolls inside its box instead of pushing the page wider. */
+.install-panel > * { min-width: 0; }
+.install-command-code code { min-width: 0; flex: 1; }
+.install-command-code button { flex: none; }
+@media (max-width: 720px) { .gallery-shortcut kbd { display: none; } }
