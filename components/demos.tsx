@@ -26,7 +26,7 @@ function BlurNavigationDemo({ variant }: DemoProps) {
       <p className="demo-hint">{variant === 'page' ? 'Scroll inside this box. The bar hides going down and returns going up.' : 'Scroll here'}</p>
       {/* A mini page: heading and text lines drawn in surface tokens, long enough to scroll. */}
       <div className="demo-page" aria-hidden="true">
-        {[0, 1, 2].map((section) => (
+        {[0, 1, 2, 3, 4].map((section) => (
           <div className="demo-page-section" key={section}>
             <span className="demo-page-heading" />
             {[92, 100, 84, 96, 60].map((width, line) => <span className="demo-page-line" key={line} style={{ width: `${width - section * 4}%` }} />)}

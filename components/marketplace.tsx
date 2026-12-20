@@ -9,6 +9,7 @@ import { installCommand } from '@/lib/site'
 import { FluenLogo } from './fluen-mark'
 import { ItemPreview } from './item-preview'
 import { HomeBento } from './home-bento'
+import { HomeShowcase, type RegistryExcerpt } from './home-showcase'
 import { CopyButton } from './copy-button'
 import { useDevFixture, DevDataToggle } from './dev-fixtures'
 
@@ -127,8 +128,8 @@ function Card({ entry }: { entry: Entry }) {
   </article>
 }
 
-function SectionHeading({ eyebrow, title, href, link = 'View all' }: { eyebrow: string; title: string; href?: string; link?: string }) {
-  return <div className="market-section-heading"><div><span>{eyebrow}</span><h2>{title}</h2></div>{href && <Link href={href}>{link}<ArrowRight size={15} /></Link>}</div>
+function SectionHeading({ eyebrow, title, href, link = 'View all', titleId }: { eyebrow: string; title: string; href?: string; link?: string; titleId?: string }) {
+  return <div className="market-section-heading"><div><span>{eyebrow}</span><h2 id={titleId}>{title}</h2></div>{href && <Link href={href}>{link}<ArrowRight size={15} /></Link>}</div>
 }
 
 function CatalogGrid({ entries, empty }: { entries: Entry[]; empty: React.ReactNode }) {
@@ -136,9 +137,10 @@ function CatalogGrid({ entries, empty }: { entries: Entry[]; empty: React.ReactN
   return <div className="product-grid">{entries.map((entry) => <Card key={entry.slug} entry={entry} />)}</div>
 }
 
-function HomeView({ entries }: { entries: Entry[] }) {
-  const { data: components, mode } = useDevFixture(entries.filter((entry) => entry.type === 'component'))
-  const skills = entries.filter((entry) => entry.type === 'skill')
+function HomeView({ entries, registry }: { entries: Entry[]; registry: RegistryExcerpt }) {
+  const { data, mode } = useDevFixture(entries)
+  const components = data.filter((entry) => entry.type === 'component')
+  const skills = data.filter((entry) => entry.type === 'skill')
   return <main className="market-main market-home">
     <DevDataToggle mode={mode} />
     <section className="market-hero is-single">
@@ -149,6 +151,7 @@ function HomeView({ entries }: { entries: Entry[] }) {
         <div className="market-hero-actions"><Link className="market-primary-button" href="/components">Browse components <ArrowRight size={15} /></Link><Link className="market-secondary-button" href="/docs">Read the docs <ArrowUpRight size={15} /></Link></div>
       </div>
     </section>
+    {components.length > 0 && <section className="market-section is-showcase" aria-labelledby="showcase-title"><SectionHeading eyebrow="HOW IT WORKS" title="From the registry to your app" titleId="showcase-title" /><HomeShowcase components={components} skills={skills} registry={registry} /></section>}
     <section className="market-section"><SectionHeading eyebrow={plural(components.length, 'component', 'components').toUpperCase()} title="Components" href={components.length ? "/components" : undefined} link="View all components" />{components.length ? <HomeBento components={components} /> : <p className="market-empty">No components are published yet.</p>}</section>
     <section className="market-section"><SectionHeading eyebrow={`${skills.length} PUBLISHED`} title="Agent skills" href="/skills" /><CatalogGrid entries={skills.slice(0, 4)} empty="No skills are published yet." /></section>
     <Footer />
@@ -199,6 +202,6 @@ export function Footer() {
   return <footer className="market-footer"><FluenLogo size={22} /><span>React components and agent skills.</span><nav aria-label="Footer navigation"><Link href="/docs">Docs</Link><Link href="/pricing">Pricing</Link><Link href="/account">Account</Link><Link href="/api/registry">Registry API</Link></nav><small>© Fluen</small></footer>
 }
 
-export function Marketplace({ entries, initialType = 'All' }: { entries: Entry[]; initialType?: 'All' | 'Components' | 'Skills' }) {
-  return <div className="market-shell"><MarketplaceHeader entries={entries} />{initialType === 'All' ? <HomeView entries={entries} /> : <GalleryView entries={entries} type={initialType === 'Components' ? 'component' : 'skill'} />}</div>
+export function Marketplace({ entries, initialType = 'All', registry = { homepage: '', items: [] } }: { entries: Entry[]; initialType?: 'All' | 'Components' | 'Skills'; registry?: RegistryExcerpt }) {
+  return <div className="market-shell"><MarketplaceHeader entries={entries} />{initialType === 'All' ? <HomeView entries={entries} registry={registry} /> : <GalleryView entries={entries} type={initialType === 'Components' ? 'component' : 'skill'} />}</div>
 }

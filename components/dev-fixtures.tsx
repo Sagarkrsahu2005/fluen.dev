@@ -17,6 +17,7 @@ function worst(entries: CatalogEntry[]): CatalogEntry[] {
     'magnetic-button': { description: 'Pulls toward the cursor within 80px, then springs back on a 500ms spring with a 0.2 bounce. Press scales to 0.97 in 160ms and releases in 120ms. Under reduced motion the pull is off and the press dims instead. Works with any button props, including disabled and type.' },
     'text-reveal': { title: 'Tag' },
     'ticker-row': { title: 'Ticker Row (horizontal marquee, pausable)', category: 'Lists and collections' },
+    'interface-critic': { title: 'Interface Critic for Hierarchy, Accessibility and Reduced-Motion Reviews' },
   }
   return entries.map((entry) => ({ ...entry, ...patch[entry.slug] }))
 }
@@ -28,7 +29,7 @@ export function useDevFixture(entries: CatalogEntry[]) {
     const value = new URLSearchParams(window.location.search).get('data') as Mode | null
     if (value && MODES.includes(value)) setMode(value)
   }, [])
-  const data = mode === 'worst' ? worst(entries) : mode === 'one' ? entries.slice(0, 1) : mode === 'empty' ? [] : entries
+  const data = mode === 'worst' ? worst(entries) : mode === 'one' ? [...entries.filter((e) => e.type === 'component').slice(0, 1), ...entries.filter((e) => e.type !== 'component')] : mode === 'empty' ? entries.filter((e) => e.type !== 'component') : entries
   return { data, mode }
 }
 

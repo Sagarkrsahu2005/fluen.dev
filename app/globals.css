@@ -13,6 +13,8 @@
   --brand-background:var(--background); --brand-foreground:var(--foreground); --brand-accent:var(--accent);
   /* Motion: one shared ease-out curve */
   --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  /* Section reveals (home bento): one entrance per tile, 8px rise. Lead tile 300ms, others 280 or 260. */
+  --dur-reveal-lead:300ms; --dur-reveal:280ms; --dur-reveal-minor:260ms; --reveal-rise:8px;
   --font-sans:var(--font-geist-sans),Arial,sans-serif; --font-mono:var(--font-geist-mono),monospace;
 }
 @theme inline {
