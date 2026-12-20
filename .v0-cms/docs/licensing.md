@@ -1,16 +1,16 @@
 ---
 title: Licensing
-description: Understand source licenses and registry delivery eligibility.
+description: Every installable component is MIT licensed and written by Fluen.
 status: published
 tags: [legal]
 section: Reference
 order: 6
 ---
 
-## Check each item
+## Components
 
-The license shown on a component page applies to that component's source. Review any included license notice and attribution requirements before redistribution.
+The registry only serves components written by Fluen. Each one is MIT licensed. The install adds `components/fluen/<name>.LICENSE` next to the source. Keep that file when you copy or redistribute the component.
 
-## Registry delivery
+## Third-party code
 
-The public registry only delivers published free items that meet the project's existing source and license checks. A listing or live preview does not grant permission to redistribute third-party source.
+The registry does not accept third-party code. An item without `original: true` in its record is never served.

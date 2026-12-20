@@ -148,15 +148,15 @@ function HomeView({ entries }: { entries: Entry[] }) {
   return <main className="market-main market-home">
     <section className={`market-hero${heroDemo ? '' : ' is-single'}`}>
       <div className="market-hero-copy">
-        <span className="market-overline"><i /> THE FLUEN UI MARKETPLACE</span>
-        <h1>Fluent in<br /><em>motion.</em></h1>
-        <p>Production-ready components, built to move with your product.</p>
+        <span className="market-overline"><i /> FLUEN / REACT</span>
+        <h1>React components<br />with <em>motion.</em></h1>
+        <p>{plural(components.length, 'component', 'components')} and {plural(skills.length, 'agent skill', 'agent skills')}. Each component page lists its dependencies and license. Free components install with <code>npx shadcn add</code>.</p>
         <div className="market-hero-actions"><Link className="market-primary-button" href="/components">Browse components <ArrowRight size={15} /></Link><Link className="market-secondary-button" href="/docs">Read the docs <ArrowUpRight size={15} /></Link></div>
       </div>
       {heroDemo && <div className="market-hero-preview"><ItemPreview entry={heroDemo} /></div>}
     </section>
-    <section className="market-section"><SectionHeading eyebrow="THE LIBRARY" title="Featured components" href="/components" /><CatalogGrid entries={components.slice(0, 8)} empty="No components are published yet." /></section>
-    <section className="market-section"><SectionHeading eyebrow="FOR YOUR AGENTS" title="Skills" href="/skills" /><CatalogGrid entries={skills.slice(0, 4)} empty="No skills are published yet." /></section>
+    <section className="market-section"><SectionHeading eyebrow={`${components.length} PUBLISHED`} title="Components" href="/components" /><CatalogGrid entries={components.slice(0, 8)} empty="No components are published yet." /></section>
+    <section className="market-section"><SectionHeading eyebrow={`${skills.length} PUBLISHED`} title="Agent skills" href="/skills" /><CatalogGrid entries={skills.slice(0, 4)} empty="No skills are published yet." /></section>
     <Footer />
   </main>
 }
@@ -177,7 +177,7 @@ function GalleryView({ entries, type }: { entries: Entry[]; type: GalleryType })
   const title = type === 'component' ? 'Components' : 'Skills'
   return <main className="market-main market-gallery-page">
     <div className="gallery-page-heading">
-      <div><span className="market-overline"><i /> FLUEN / {title.toUpperCase()}</span><h1>{title}<em>.</em></h1><p>{type === 'component' ? 'Browse, preview, and install the building blocks.' : 'Reusable guidance for your coding agents.'}</p></div>
+      <div><span className="market-overline"><i /> FLUEN / {title.toUpperCase()}</span><h1>{title}<em>.</em></h1><p>{type === 'component' ? 'Each component has a live preview, a dependency list and a license. Free ones install with the shadcn CLI.' : 'Each skill is one SKILL.md file that tells a coding agent how to do one task. Copy a free skill into your agent\'s skills folder.'}</p></div>
       <button className="gallery-shortcut" onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT))}><Search size={14} /> Search everything <kbd>⌘K</kbd></button>
     </div>
     <div className="gallery-layout">
@@ -202,7 +202,7 @@ function GalleryView({ entries, type }: { entries: Entry[]; type: GalleryType })
 }
 
 export function Footer() {
-  return <footer className="market-footer"><FluenLogo size={22} /><span>Tools for thoughtful interfaces.</span><nav aria-label="Footer navigation"><Link href="/docs">Docs</Link><Link href="/pricing">Pricing</Link><Link href="/account">Account</Link><Link href="/api/registry">Registry API</Link></nav><small>© Fluen</small></footer>
+  return <footer className="market-footer"><FluenLogo size={22} /><span>React components and agent skills.</span><nav aria-label="Footer navigation"><Link href="/docs">Docs</Link><Link href="/pricing">Pricing</Link><Link href="/account">Account</Link><Link href="/api/registry">Registry API</Link></nav><small>© Fluen</small></footer>
 }
 
 export function Marketplace({ entries, initialType = 'All' }: { entries: Entry[]; initialType?: 'All' | 'Components' | 'Skills' }) {

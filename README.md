@@ -1,26 +1,36 @@
 # Fluen
 
-Fluen is an editorial registry for motion-minded UI components, page templates, and AI agent skills. The current preview is a catalog prototype with a CMS-backed sample registry and a public, free-item shadcn registry endpoint.
+A catalog of React components and agent skills, with a public registry for the shadcn CLI. Built with Next.js and a Markdown CMS (`v0-cms`).
 
 ## Local setup
 
-1. Install Node.js 20+ and pnpm.
-2. Install dependencies with `pnpm install`.
-3. Copy `.env.example` to `.env.local` only when configuring integrations.
-4. Start the app with `pnpm dev` and open `http://localhost:3000`.
+1. Install Node.js 20 or later.
+2. Run `npm install`.
+3. Run `npm run dev` and open `http://localhost:3000`.
 
-The public catalog and free registry endpoint do not need environment variables. Accounts, billing, Pro tokens, and admin mutations are intentionally unavailable until their database, auth, and payment services are configured.
+No environment variables are needed. Set `NEXT_PUBLIC_SITE_URL` to the deployed origin (default `https://fluen.dev`). It is used in install commands and metadata.
 
-## Environment variables
+## What works and what does not
 
-See `.env.example`. Never commit real credentials. `DATABASE_URL` and `BETTER_AUTH_SECRET` are needed for account features; Google OAuth and Razorpay variables are needed only when enabling those specific flows.
+- Works: the catalog, component pages, the registry API and install commands.
+- Not connected: accounts, billing, Pro delivery and the Pro waitlist. The waitlist endpoint (`app/api/waitlist/route.ts`) validates the email and returns 503 until storage is added.
 
 ## Adding a registry item
 
-Registry records live in `.v0-cms/registry/` as Markdown with validated YAML frontmatter. Add a unique slug file, set `status: published`, choose `type`, `category`, `tags`, `framework`, `dependencies`, `free`, `version`, `license`, `source`, `original`, `preview`, and `installCount`, then include a `code` field. Do not publish non-original Pro content. Non-original installable items must use MIT and include a license notice in the emitted files. The CMS dashboard can edit this collection with `npx v0-cms start`.
+Registry records live in `.v0-cms/registry/<slug>.md` as YAML frontmatter. The schema is in `v0-cms.config.ts`.
 
-Free components appear at `/api/registry` and `/api/registry/<slug>`, in shadcn registry JSON format; add a single component with `npx shadcn add https://fluen.dev/api/registry/<slug>`. The registry index can be connected as a custom shadcn registry. Templates and agent skills are browsable but are not emitted as UI registry items. The CLI package source lives at `packages/fluen-cli`; once published to npm and deployed at the registry URL, developers can run `npx fluen add <component-name>`. Pro entries are omitted from the public index and the item endpoint denies access until server-side subscription and token verification are implemented.
+An item is served by `/api/registry` only when all of these are true: `status: published`, `type: component`, `free: true`, `original: true`, `license: MIT`, and `code` is set. Only set `original: true` for code written for Fluen. Third-party code is not accepted.
 
-## Deployment
+Each served item includes the source and the full MIT license text. List every npm package the source imports in `dependencies`.
 
-Deploy the Next.js project to Vercel. Connect a database and configure Better Auth, Google OAuth, and Razorpay credentials before activating account, paid access, subscriptions, or admin features. Add production domains to the auth trusted-origin policy when auth is implemented. Confirm webhook signature verification, idempotency, and licensing checks before enabling payments or Pro delivery.
+## Installing a component
+
+```bash
+npx shadcn add https://fluen.dev/api/registry/<name>.json
+```
+
+The index is at `/api/registry`.
+
+## Templates
+
+Templates are hidden until one exists. `/templates` shows a Coming soon page.

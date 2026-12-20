@@ -15,16 +15,16 @@ export default async function BrandPage() {
     <main className="market-shell brand-page">
       <MarketplaceHeader entries={entries} />
       <section className="brand-intro" aria-labelledby="brand-title">
-        <span className="market-overline"><i /> FLUEN / BRAND SYSTEM</span>
-        <h1 id="brand-title">The Fluen <em>mark.</em></h1>
+        <span className="market-overline"><i /> BRAND</span>
+        <h1 id="brand-title">Brand assets</h1>
         <p>Use the supplied artwork as-is. Keep it flat, undistorted, and clear of effects.</p>
       </section>
 
       <section className="brand-specimens" aria-labelledby="brand-specimens-title">
         <div className="brand-section-heading">
           <div>
-            <span className="brand-kicker">APPROVED APPLICATIONS</span>
-            <h2 id="brand-specimens-title">One mark, three grounds.</h2>
+            <span className="brand-kicker">COLORWAYS</span>
+            <h2 id="brand-specimens-title">The mark on each brand color</h2>
           </div>
         </div>
         <div className="brand-specimen-grid">
@@ -49,8 +49,8 @@ export default async function BrandPage() {
       <section className="brand-icon-section" aria-labelledby="brand-icon-title">
         <div>
           <span className="brand-kicker">APP ICON</span>
-          <h2 id="brand-icon-title">The app tile.</h2>
-          <p>The supplied square artwork stays intact at every exported size.</p>
+          <h2 id="brand-icon-title">App icon</h2>
+          <p>Use the supplied square artwork at every size. Do not crop or redraw it.</p>
         </div>
         <div className="brand-app-icon-stage">
           <img
@@ -67,7 +67,7 @@ export default async function BrandPage() {
         <div className="brand-section-heading">
           <div>
             <span className="brand-kicker">SPACING & SCALE</span>
-            <h2 id="brand-rules-title">Give the mark room.</h2>
+            <h2 id="brand-rules-title">Clear space and minimum size</h2>
           </div>
         </div>
         <div className="brand-rules-grid">
@@ -97,7 +97,7 @@ export default async function BrandPage() {
         <div className="brand-section-heading">
           <div>
             <span className="brand-kicker">COLOR TOKENS</span>
-            <h2 id="brand-colors-title">Three colors. No effects.</h2>
+            <h2 id="brand-colors-title">Three colors</h2>
           </div>
         </div>
         <div className="brand-color-list">
@@ -110,7 +110,7 @@ export default async function BrandPage() {
       <section className="brand-downloads" aria-labelledby="brand-downloads-title">
         <div>
           <span className="brand-kicker">ORIGINAL ARTWORK</span>
-          <h2 id="brand-downloads-title">Download the SVGs.</h2>
+          <h2 id="brand-downloads-title">Download the SVG files</h2>
         </div>
         <div className="brand-download-list">
           <a href="/brand/fluen-mark.svg" download>Download mark SVG</a>

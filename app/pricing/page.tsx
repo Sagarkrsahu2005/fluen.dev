@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Pricing', description: 'Free compone
 export default async function PricingPage() {
   const catalog = await getPublishedCatalog()
   return <main className="pricing-page"><MarketplaceHeader entries={catalog} />
-    <section className="pricing-hero"><span className="market-overline"><i /> PRICING</span><h1>Pick your<br /><em>pace.</em></h1></section>
+    <section className="pricing-hero"><span className="market-overline"><i /> PLANS</span><h1>Pricing</h1></section>
     <section className="pricing-plans" aria-label="Plans">
       <article className="pricing-plan">
         <span className="plan-status is-available">AVAILABLE</span>

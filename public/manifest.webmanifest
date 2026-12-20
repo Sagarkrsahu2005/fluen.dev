@@ -1,7 +1,7 @@
 {
   "name": "Fluen",
   "short_name": "Fluen",
-  "description": "A living library of considered UI. Made to move your work forward.",
+  "description": "React components and agent skills. Free components install with the shadcn CLI and include an MIT license file.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#111210",

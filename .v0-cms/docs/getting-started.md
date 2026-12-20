@@ -1,18 +1,18 @@
 ---
 title: Getting started
-description: Add your first Fluen component to a React project.
+description: What Fluen contains and what your project needs.
 status: published
 tags: [guide]
 section: Basics
 order: 1
 ---
 
-## Start with a component
+## What is here
 
-Fluen is a collection of installable React components, full-page templates, and agent skills. Browse the component gallery, open a live preview, and check the license and dependencies before installing.
+Fluen has React components and agent skills. Each component page shows a live preview, the source, its dependencies and its license. Each skill is one SKILL.md file.
 
-Choose a free component to begin. Pro entries are marked clearly; their source stays locked until Pro access is connected.
+Free components install with the shadcn CLI. Items marked Pro cannot be installed yet, because Pro is not available.
 
-## What you need
+## What your project needs
 
-A React application with Node.js and a package manager. Components use React and may declare additional dependencies on their detail page.
+React 18 or later, Node.js 20 or later, and a `components.json` file from `npx shadcn init`. A component's page lists any other dependencies.

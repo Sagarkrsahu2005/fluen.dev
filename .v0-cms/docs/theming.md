@@ -1,16 +1,16 @@
 ---
 title: Theming
-description: Adapt component colors, typography, and motion to your product.
+description: Change a component's colors, type and motion.
 status: published
 tags: [design]
 section: Guides
 order: 3
 ---
 
-## Match your design tokens
+## Colors and type
 
-Fluen components are starting points, not a visual system you have to adopt. Replace colors with your semantic tokens and use your own type scale, spacing, and border treatments.
+Components use plain CSS with custom properties at the top of each file. Replace the values with your own tokens. Text inherits your font.
 
-## Motion preferences
+## Reduced motion
 
-Keep motion purposeful. Provide a static or reduced-motion state for users who have enabled reduced motion, and ensure that important content is never available only through animation.
+Every animated component checks `prefers-reduced-motion`. When it is set, movement stops and state changes still show through color or opacity.
