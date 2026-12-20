@@ -7,7 +7,8 @@ import { ArrowRight, ArrowUpRight, Check, Copy, Menu, Search, X } from 'lucide-r
 import type { CatalogEntry } from '@/lib/catalog'
 import { installCommand } from '@/lib/site'
 import { FluenLogo } from './fluen-mark'
-import { ItemPreview, demos } from './item-preview'
+import { ItemPreview } from './item-preview'
+import { HomeBento } from './home-bento'
 
 type Entry = CatalogEntry
 type GalleryType = 'component' | 'skill'
@@ -144,18 +145,16 @@ function CatalogGrid({ entries, empty }: { entries: Entry[]; empty: React.ReactN
 function HomeView({ entries }: { entries: Entry[] }) {
   const components = entries.filter((entry) => entry.type === 'component')
   const skills = entries.filter((entry) => entry.type === 'skill')
-  const heroDemo = components.find((entry) => demos[entry.slug])
   return <main className="market-main market-home">
-    <section className={`market-hero${heroDemo ? '' : ' is-single'}`}>
+    <section className="market-hero is-single">
       <div className="market-hero-copy">
         <span className="market-overline"><i /> FLUEN / REACT</span>
         <h1>React components<br />with <em>motion.</em></h1>
         <p>{plural(components.length, 'component', 'components')} and {plural(skills.length, 'agent skill', 'agent skills')}. Each component page lists its dependencies and license. Free components install with <code>npx shadcn add</code>.</p>
         <div className="market-hero-actions"><Link className="market-primary-button" href="/components">Browse components <ArrowRight size={15} /></Link><Link className="market-secondary-button" href="/docs">Read the docs <ArrowUpRight size={15} /></Link></div>
       </div>
-      {heroDemo && <div className="market-hero-preview"><ItemPreview entry={heroDemo} /></div>}
     </section>
-    <section className="market-section"><SectionHeading eyebrow={`${components.length} PUBLISHED`} title="Components" href="/components" /><CatalogGrid entries={components.slice(0, 8)} empty="No components are published yet." /></section>
+    <section className="market-section"><SectionHeading eyebrow={`${components.length} PUBLISHED`} title="Components" href="/components" />{components.length ? <HomeBento components={components} /> : <p className="market-empty">No components are published yet.</p>}</section>
     <section className="market-section"><SectionHeading eyebrow={`${skills.length} PUBLISHED`} title="Agent skills" href="/skills" /><CatalogGrid entries={skills.slice(0, 4)} empty="No skills are published yet." /></section>
     <Footer />
   </main>
