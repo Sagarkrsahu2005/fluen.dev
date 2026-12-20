@@ -39,7 +39,7 @@ Spec:
 - Stagger is 40ms per word, capped at 400ms total. Plays once, when 20% of the element is visible.
 - Screen readers get the full sentence once. The animated words are `aria-hidden`.
 - Without JS or a supporting browser, the text shows plainly.
-- Reduced motion: opacity only, 200ms, no stagger.
+- Reduced motion: no animation. The text shows plainly. The hidden start state is only added by the script after it loads, so without JS the text also shows plainly.
 
 ## ticker-row
 
@@ -49,7 +49,7 @@ Spec:
 Spec:
 - Translates by -50% over a duplicated, `aria-hidden` track, at a constant 40px/s.
 - Pauses on hover, on focus-within, when offscreen and via a visible pause button.
-- Reduced motion: no animation. The row scrolls horizontally by hand.
+- Reduced motion: no animation. The row scrolls horizontally by hand. While more is hidden to the right, the right edge fades and a "Scroll →" hint shows.
 
 ## focus-input
 

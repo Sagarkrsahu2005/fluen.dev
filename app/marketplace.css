@@ -164,3 +164,17 @@
 .install-command-code code { min-width: 0; flex: 1; }
 .install-command-code button { flex: none; }
 @media (max-width: 720px) { .gallery-shortcut kbd { display: none; } }
+/* Item preview sizes to its demo, never shorter than 240px. Overrides the fixed 440/400px above. */
+.item-preview-stage { min-height: 240px; padding: 24px; }
+.item-preview-frame, .item-preview-frame.is-mobile { height: auto; min-height: 192px; }
+.item-preview-frame > .item-preview { height: auto; min-height: 192px; }
+.item-preview-frame .demo-center { height: auto; min-height: 192px; }
+.item-preview-frame .demo-scroll { height: 320px; }
+@media (max-width: 720px) {
+  .item-preview-stage { min-height: 240px; padding: 16px; }
+  .item-preview-frame, .item-preview-frame.is-mobile { height: auto; }
+  .item-preview-frame .demo-scroll { height: 280px; }
+}
+/* Grid columns size to the container, not to the demo's content, so wide demos stay inside at 360px. */
+.item-preview { grid-template-columns: minmax(0, 1fr); }
+.demo-center { min-width: 0; grid-template-columns: minmax(0, 1fr); }

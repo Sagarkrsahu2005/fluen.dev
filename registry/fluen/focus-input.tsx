@@ -25,6 +25,8 @@ const css = `
   color: var(--fluen-focus-label);
   font-size: 13px;
 }
+/* The label brightens while the field has focus. Instant: only the underline moves. */
+.fluen-focus-input:focus-within label { color: var(--fluen-focus-fg); }
 .fluen-focus-input-field {
   position: relative;
   border-bottom: 1px solid var(--fluen-focus-line);

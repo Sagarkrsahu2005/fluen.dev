@@ -37,6 +37,8 @@ function skillExcerpt(entry: CatalogEntry) {
 
 export function ItemPreview({ entry, variant = 'card' }: { entry: CatalogEntry; variant?: 'card' | 'page' }) {
   const Demo = demos[entry.slug]
+  // The item page shows its demo right away, so its height is known on first paint. Gallery cards mount lazily.
+  if (Demo && variant === 'page') return <div className="item-preview"><Demo variant="page" /></div>
   if (Demo) return <LazyMount className="item-preview"><Demo variant={variant} /></LazyMount>
   if (entry.type === 'skill') return <div className="item-preview item-preview-skill"><pre>{skillExcerpt(entry)}</pre></div>
   return <div className="item-preview item-preview-empty"><span>No preview</span></div>

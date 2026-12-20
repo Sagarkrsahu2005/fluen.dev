@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes } from 'react'
 
 // Text reveal. Words fade and rise into place one after another, once, when the text scrolls into view.
 // React 19, plain CSS, no other dependencies. MIT, see text-reveal.LICENSE.
@@ -8,7 +8,6 @@ import { useEffect, useRef, useState, type CSSProperties, type ElementType, type
 const css = `
 .fluen-text-reveal {
   --fluen-reveal-duration: 300ms;
-  --fluen-reveal-fade-duration: 200ms;
   --fluen-reveal-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --fluen-reveal-distance: 0.4em;
   --fluen-reveal-color: currentColor;
@@ -31,19 +30,16 @@ const css = `
     translate var(--fluen-reveal-duration) var(--fluen-reveal-ease);
   transition-delay: var(--fluen-reveal-delay, 0ms);
 }
-/* Hidden only when scripts run, so the text is never lost without JS. */
-@media (scripting: enabled) {
+/* Words are visible by default. The script sets data-state="waiting" after it loads, and only when
+   reduced motion is off. Without JS, or with reduced motion, the text shows plainly. */
+@media (prefers-reduced-motion: no-preference) {
   .fluen-text-reveal[data-state='waiting'] .fluen-text-reveal-word {
     opacity: 0;
     translate: 0 calc(var(--fluen-reveal-distance) * var(--fluen-reveal-rise, 1));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fluen-text-reveal-word {
-    translate: none !important;
-    transition: opacity var(--fluen-reveal-fade-duration) var(--fluen-reveal-ease);
-    transition-delay: 0ms;
-  }
+  .fluen-text-reveal-word { opacity: 1; translate: none; transition: none; }
 }
 `
 
@@ -73,12 +69,14 @@ function riseFor(index: number, count: number) {
 
 export function TextReveal({ text, as: Tag = 'p', stagger = 40, maxDelay = 400, threshold = 0.2, className, ...props }: TextRevealProps) {
   const ref = useRef<HTMLElement>(null)
-  const [state, setState] = useState<'waiting' | 'shown'>('waiting')
+  const [state, setState] = useState<'static' | 'waiting' | 'shown'>('static')
 
-  useEffect(() => {
+  // Runs after hydration and before the browser paints, so the hidden state never exists without JS.
+  useLayoutEffect(() => {
     const el = ref.current
-    if (!el) return
-    if (!('IntersectionObserver' in window)) return setState('shown')
+    if (!el || !('IntersectionObserver' in window)) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setState('waiting')
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setState('shown')
