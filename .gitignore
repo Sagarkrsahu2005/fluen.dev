@@ -25,3 +25,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# agent skills (local dev tooling, not part of the site)
+/.agents/
+/.claude/skills/
+/.devin/
+/.windsurf/
+/skills/
+/skills-lock.json
