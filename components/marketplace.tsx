@@ -9,6 +9,8 @@ import { installCommand } from '@/lib/site'
 import { FluenLogo } from './fluen-mark'
 import { ItemPreview } from './item-preview'
 import { HomeBento } from './home-bento'
+import { CopyButton } from './copy-button'
+import { useDevFixture, DevDataToggle } from './dev-fixtures'
 
 type Entry = CatalogEntry
 type GalleryType = 'component' | 'skill'
@@ -107,14 +109,6 @@ export function MarketplaceHeader({ entries }: { entries: Entry[] }) {
   </>
 }
 
-function CopyButton({ value, label, children }: { value: string; label: string; children: React.ReactNode }) {
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(value); setCopied(true); window.setTimeout(() => setCopied(false), 1600) } catch { setCopied(false) }
-  }
-  return <button type="button" className="copy-install" onClick={copy} aria-label={label}>{copied ? <Check size={13} /> : <Copy size={13} />}<span aria-live="polite">{copied ? 'Copied' : children}</span></button>
-}
-
 function Card({ entry }: { entry: Entry }) {
   const href = hrefFor(entry)
   const copy = entry.type === 'component'
@@ -143,9 +137,10 @@ function CatalogGrid({ entries, empty }: { entries: Entry[]; empty: React.ReactN
 }
 
 function HomeView({ entries }: { entries: Entry[] }) {
-  const components = entries.filter((entry) => entry.type === 'component')
+  const { data: components, mode } = useDevFixture(entries.filter((entry) => entry.type === 'component'))
   const skills = entries.filter((entry) => entry.type === 'skill')
   return <main className="market-main market-home">
+    <DevDataToggle mode={mode} />
     <section className="market-hero is-single">
       <div className="market-hero-copy">
         <span className="market-overline"><i /> FLUEN / REACT</span>
@@ -154,7 +149,7 @@ function HomeView({ entries }: { entries: Entry[] }) {
         <div className="market-hero-actions"><Link className="market-primary-button" href="/components">Browse components <ArrowRight size={15} /></Link><Link className="market-secondary-button" href="/docs">Read the docs <ArrowUpRight size={15} /></Link></div>
       </div>
     </section>
-    <section className="market-section"><SectionHeading eyebrow={`${components.length} PUBLISHED`} title="Components" href="/components" />{components.length ? <HomeBento components={components} /> : <p className="market-empty">No components are published yet.</p>}</section>
+    <section className="market-section"><SectionHeading eyebrow={plural(components.length, 'component', 'components').toUpperCase()} title="Components" href={components.length ? "/components" : undefined} link="View all components" />{components.length ? <HomeBento components={components} /> : <p className="market-empty">No components are published yet.</p>}</section>
     <section className="market-section"><SectionHeading eyebrow={`${skills.length} PUBLISHED`} title="Agent skills" href="/skills" /><CatalogGrid entries={skills.slice(0, 4)} empty="No skills are published yet." /></section>
     <Footer />
   </main>

@@ -107,12 +107,12 @@
 
 /* #7 Press feedback on everything pressable. Colors change on hover; only press moves. */
 .market-primary-button, .market-secondary-button, .copy-install, .gallery-shortcut, .market-search-trigger, .market-menu-toggle,
-.install-command-code button, .preview-controls button, .account-auth-card button, .account-welcome > button, .sidebar-filter, .item-tabs button, .install-tabs button {
+.install-command-code button, .preview-controls button, .account-auth-card button, .account-welcome > button, .sidebar-filter, .item-tabs button, .install-tabs button, .demo-replay {
   /* Release: 120ms, so the button snaps back quickly. */
   transition: transform 120ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 :is(.market-primary-button, .market-secondary-button, .copy-install, .gallery-shortcut, .market-search-trigger, .market-menu-toggle,
-.install-command-code button, .preview-controls button, .account-auth-card button, .account-welcome > button, .sidebar-filter, .item-tabs button, .install-tabs button):active:not(:disabled) {
+.install-command-code button, .preview-controls button, .account-auth-card button, .account-welcome > button, .sidebar-filter, .item-tabs button, .install-tabs button, .demo-replay):active:not(:disabled) {
   transform: scale(0.97);
   /* Press: 160ms. */
   transition-duration: 160ms, 150ms, 150ms, 150ms;
@@ -120,7 +120,7 @@
 .market-primary-button:hover { background: var(--accent-hover); }
 @media (prefers-reduced-motion: reduce) {
   :is(.market-primary-button, .market-secondary-button, .copy-install, .gallery-shortcut, .market-search-trigger, .market-menu-toggle,
-  .install-command-code button, .preview-controls button, .account-auth-card button, .account-welcome > button, .sidebar-filter, .item-tabs button, .install-tabs button):active { transform: none; }
+  .install-command-code button, .preview-controls button, .account-auth-card button, .account-welcome > button, .sidebar-filter, .item-tabs button, .install-tabs button, .demo-replay):active { transform: none; }
 }
 
 /* #12 One line instead of four empty cards. */
@@ -156,9 +156,6 @@
 .demo-nav nav { display: flex; gap: 14px; font-size: 13px; }
 .demo-nav nav a { color: var(--fg-muted); }
 .demo-hint { margin: 16px; color: var(--fg-subtle); font-size: 13px; }
-.demo-blocks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 16px 16px; }
-.demo-blocks span { height: 72px; background: var(--surface-raised); border: 1px solid var(--line); }
-.demo-blocks span:nth-child(3n + 1) { grid-column: span 2; background: color-mix(in srgb, var(--accent) 14%, var(--surface-raised)); }
 /* 360px: the install command scrolls inside its box instead of pushing the page wider. */
 .install-panel > * { min-width: 0; }
 .install-command-code code { min-width: 0; flex: 1; }
@@ -179,56 +176,102 @@
 .item-preview { grid-template-columns: minmax(0, 1fr); }
 .demo-center { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 
-/* Step 5: home bento. One ruled container, 1px rules between cells (the grid gap shows the line colour). */
-.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.bento-tile { display: flex; flex-direction: column; min-width: 0; background: var(--background); }
-.bento-picture { position: relative; display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); min-height: 260px; padding: 24px; overflow: hidden; }
-.bento-copy { margin: 0; padding: 0 24px 22px; font: 400 20px/1.25 var(--font-serif); letter-spacing: -0.01em; max-width: 34ch; }
-.bento-copy a, .bento-copy b { color: var(--fg); font-weight: 400; }
-.bento-copy a:hover { color: var(--accent); }
-.bento-copy span { color: var(--fg-subtle); }
-.bento-hero { grid-column: span 2; }
-.bento-hero .bento-picture { min-height: 320px; padding: 24px 24px 0; place-items: stretch; }
-/* The hero's demo runs off the bottom edge of the picture: a crop, not a box. */
-.bento-hero .demo-scroll { height: 296px; border: 1px solid var(--line); border-bottom: 0; }
-.bento-stat .bento-picture { place-items: start; align-content: center; gap: 8px; }
-.bento-stat-lead { color: var(--fg-muted); font: 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
-.bento-stat-number { color: var(--accent); font: 400 96px/0.9 var(--font-serif); letter-spacing: -0.04em; white-space: nowrap; }
-.bento-component .bento-picture > * { width: min(100%, 300px); justify-self: center; }
-.bento-component .bento-picture > .fluen-magnetic-button { width: auto; }
-.bento-statement .bento-picture { background: var(--surface); }
-.bento-statement-text { margin: 0; max-width: 14ch; color: var(--fg); font: 400 clamp(28px, 2.6vw, 38px)/1.08 var(--font-serif); letter-spacing: -0.03em; }
-.bento-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; }
-.bento-wide .bento-picture { order: 2; min-height: 140px; padding: 24px 0; }
-.bento-wide .bento-copy { order: 1; padding: 22px 24px; }
-.bento-path { color: var(--fg-muted); font: 12px var(--font-mono); }
-@media (max-width: 1000px) {
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bento-hero, .bento-wide { grid-column: 1 / -1; }
-}
-@media (max-width: 640px) {
-  .bento { grid-template-columns: minmax(0, 1fr); }
-  .bento-hero { grid-column: auto; }
-  .bento-picture { min-height: 220px; padding: 20px; }
-  .bento-hero .bento-picture { min-height: 280px; padding: 20px 20px 0; }
-  .bento-hero .demo-scroll { height: 260px; }
-  .bento-copy { padding: 0 20px 20px; font-size: 18px; }
-  .bento-stat-number { font-size: 80px; }
-  .bento-wide { grid-template-columns: minmax(0, 1fr); }
-  .bento-wide .bento-picture { order: 1; padding: 20px 0; }
-  .bento-wide .bento-copy { order: 2; padding: 0 20px 20px; }
-}
-/* Bento fixes after review */
-.bento-copy { padding-top: 18px; }
-.bento-statement { background: var(--surface); }
-.bento-statement .bento-picture { background: none; }
-.bento-stat .bento-picture { align-content: end; }
-/* Georgia only has old-style figures, where 0 reads as the letter O. The number uses the sans face. */
-.bento-stat-number { font: 300 104px/0.9 var(--font-sans); letter-spacing: -0.06em; font-variant-numeric: lining-nums tabular-nums; }
-.bento-wide .bento-picture > .fluen-ticker { width: 100%; }
-@media (max-width: 640px) { .bento-copy { padding-top: 16px; } .bento-stat-number { font-size: 88px; } }
 /* Skill excerpts fade out at the foot instead of cutting a line in half. */
 .item-preview-skill { mask-image: linear-gradient(to bottom, #000 60%, transparent); }
-@media (max-width: 1000px) and (min-width: 641px) { .bento-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.bento-wide .bento-picture { padding-inline: 24px; }
-@media (max-width: 640px) { .bento-wide .bento-picture { min-height: 112px; padding-inline: 20px; } }
+
+/* Blur-navigation demo: a mini page in surface tokens */
+.demo-page { display: grid; gap: 28px; padding: 4px 16px 24px; }
+.demo-page-section { display: grid; gap: 9px; }
+.demo-page-heading { display: block; width: 46%; height: 14px; margin-bottom: 6px; background: var(--fg-subtle); opacity: 0.55; }
+.demo-page-line { display: block; height: 7px; background: var(--surface-raised); border: 1px solid var(--line); }
+.demo-replay { margin-top: 18px; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); background: transparent; color: var(--fg-muted); font: 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .demo-replay:hover { color: var(--fg); border-color: var(--line-strong); } }
+.demo-text { grid-auto-flow: row; justify-items: center; }
+@media (pointer: coarse) { .demo-replay { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .demo-replay { display: none; } }
+
+/* Home: component tiles. The name link is stretched over the tile; demo and copy button sit above it. */
+.ctiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ctile { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); background: var(--surface); transition: border-color 150ms var(--ease-out); }
+.ctile-demo { order: -1; position: relative; z-index: 1; flex: none; display: grid; grid-template-columns: minmax(0, 1fr); height: 220px; overflow: hidden; background: var(--surface-sunken); border-bottom: 1px solid var(--line); }
+.ctile-featured { grid-column: span 2; }
+.ctile-featured .ctile-demo { height: 300px; }
+.ctile.span-d-3 { grid-column: 1 / -1; }
+.ctile.span-d-3 .ctile-demo { height: 160px; }
+.ctile.span-d-2 { grid-column: span 2; }
+.ctile-hint { position: absolute; left: 12px; bottom: 10px; z-index: 2; padding: 3px 6px; background: var(--surface-sunken); color: var(--fg-subtle); font: 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; }
+.ctile-hint-touch { display: none; }
+.ctile-hint-reduce { display: none; }
+@media not ((hover: hover) and (pointer: fine)) { .ctile-hint-fine { display: none; } .ctile-hint-touch { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .ctile-hint:has(.ctile-hint-reduce) :is(.ctile-hint-fine, .ctile-hint-touch) { display: none; } .ctile-hint .ctile-hint-reduce { display: inline; } }
+.ctile-foot { display: grid; gap: 8px; margin-top: auto; padding: 16px; }
+.ctile-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.ctile-head h3 { min-width: 0; margin: 0; font: 400 20px/1.15 var(--font-serif); letter-spacing: -0.02em; overflow-wrap: anywhere; hyphens: auto; }
+.ctile-link { color: var(--fg); }
+.ctile-link::after { content: ''; position: absolute; inset: 0; }
+.ctile-link:focus-visible { outline: none; }
+.ctile-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -1px; }
+.ctile-open { flex: none; color: var(--fg-muted); font: 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.ctile-arrow { display: inline-block; transition: translate 150ms var(--ease-out); }
+.ctile-desc { margin: 0; color: var(--fg-subtle); font-size: 13px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctile-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.ctile-tags { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--fg-subtle); font: 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.ctile-tags > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctile-free { flex: none; padding: 2px 5px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.ctile-copy { position: relative; z-index: 1; flex: none; }
+/* Hover: only over the part of the tile that opens the page. Border brightens, arrow moves 4px. */
+@media (hover: hover) and (pointer: fine) {
+  .ctile:hover:not(:has(.ctile-demo:hover, .ctile-copy:hover)) { border-color: var(--fg-subtle); }
+  .ctile:hover:not(:has(.ctile-demo:hover, .ctile-copy:hover)) .ctile-arrow { translate: 4px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ctile .ctile-arrow { translate: none !important; } }
+/* Install tile */
+.ctile-install { justify-content: space-between; gap: 16px; padding: 20px; }
+.ctile-install-body { display: grid; gap: 12px; }
+.ctile-install-label { color: var(--accent); font: 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.ctile-install h3 { margin: 0; font: 400 24px/1.15 var(--font-serif); letter-spacing: -0.02em; }
+.ctile-command { display: block; padding: 12px; background: var(--surface-sunken); border: 1px solid var(--line); color: var(--fg); font: 12px/1.6 var(--font-mono); overflow-wrap: anywhere; }
+.ctile-install-actions { display: flex; }
+.ctile-install-files { display: grid; gap: 6px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ctile-install-files span { color: var(--fg-subtle); font: 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.ctile-install-files code { color: var(--fg-muted); font: 12px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.ctile-install-note { margin: 0; color: var(--fg-muted); font-size: 13px; }
+/* Touch: every control at least 44px high */
+@media (pointer: coarse) { .copy-install { min-height: 44px; padding-inline: 14px; } }
+@media (max-width: 1000px) {
+  .ctiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ctile-featured, .ctile.span-t-2 { grid-column: 1 / -1; }
+  .ctile.span-d-3, .ctile.span-d-2 { grid-column: auto; }
+  .ctile.span-t-2 { grid-column: 1 / -1; }
+  .ctile.span-d-3 .ctile-demo { height: 220px; }
+  .ctile.span-t-2 .ctile-demo { height: 160px; }
+}
+@media (max-width: 640px) {
+  .ctiles { grid-template-columns: minmax(0, 1fr); }
+  .ctile-featured, .ctile.span-t-2, .ctile.span-d-3, .ctile.span-d-2 { grid-column: auto; }
+  .ctile-featured .ctile-demo { height: 280px; }
+  .ctile.span-t-2 .ctile-demo, .ctile.span-d-3 .ctile-demo { height: 160px; }
+  .ctile-foot, .ctile-install { padding: 16px; }
+}
+
+/* Component page: back link and previous / next */
+.item-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; color: var(--fg-muted); font: 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+@media (hover: hover) and (pointer: fine) { .item-back:hover { color: var(--accent); } }
+.item-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 28px 0 48px; }
+.item-pager a { display: grid; gap: 6px; min-height: 44px; padding: 14px 16px; border: 1px solid var(--line); transition: border-color 150ms var(--ease-out); }
+.item-pager a > span { color: var(--fg-subtle); font: 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.item-pager a > b { color: var(--fg); font: 400 20px/1.2 var(--font-serif); overflow-wrap: anywhere; }
+.item-pager-next { text-align: right; }
+@media (hover: hover) and (pointer: fine) { .item-pager a:hover { border-color: var(--fg-subtle); } }
+@media (max-width: 640px) { .item-pager { grid-template-columns: 1fr; } .item-pager-next { text-align: left; } }
+
+.ctile-install-action { display: grid; gap: 12px; }
+.ctile-install-actions { align-items: center; gap: 14px; flex-wrap: wrap; }
+.ctile .demo-text p { font-size: clamp(22px, 2vw, 26px); max-width: 20ch; }
+.ctile .demo-replay { margin-top: 14px; }
+/* Hover in takes 150ms; hover out returns faster, in 120ms. */
+.ctile, .ctile .ctile-arrow { transition-duration: 120ms; }
+@media (hover: hover) and (pointer: fine) {
+  .ctile:hover:not(:has(.ctile-demo:hover, .ctile-copy:hover)),
+  .ctile:hover:not(:has(.ctile-demo:hover, .ctile-copy:hover)) .ctile-arrow { transition-duration: 150ms; }
+}
