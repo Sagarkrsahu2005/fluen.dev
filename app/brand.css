@@ -105,7 +105,7 @@
 .brand-specimen-dark {
   background: var(--brand-background);
   color: var(--brand-foreground);
-  border: 1px solid #353630;
+  border: 1px solid var(--line);
 }
 
 .brand-specimen-light {
@@ -116,7 +116,7 @@
 .brand-specimen-lime {
   background: var(--brand-background);
   color: var(--brand-accent);
-  border: 1px solid #353630;
+  border: 1px solid var(--line);
 }
 
 .brand-specimen-mark {
@@ -180,7 +180,7 @@
   display: grid;
   place-items: center;
   flex: none;
-  border: 1px dashed #686a60;
+  border: 1px dashed var(--line-strong);
   background: var(--brand-background);
 }
 
@@ -198,7 +198,7 @@
   justify-content: center;
   gap: 32px;
   border: 1px solid var(--line);
-  background: #151613;
+  background: var(--surface);
 }
 
 .brand-size-examples > div {
@@ -223,7 +223,7 @@
 
 .brand-rule-card p {
   margin-top: 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .brand-color-list {
@@ -241,7 +241,7 @@
   padding: 13px;
   border-right: 1px solid var(--line);
   color: var(--fg);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .brand-color-list > div:last-child {
@@ -252,7 +252,7 @@
   width: 34px;
   height: 34px;
   grid-row: span 2;
-  border: 1px solid #45463e;
+  border: 1px solid var(--line);
 }
 
 .brand-swatch-background {
@@ -290,9 +290,9 @@
   align-items: center;
   min-height: 40px;
   padding: 0 12px;
-  border: 1px solid #45463e;
+  border: 1px solid var(--line);
   color: var(--brand-foreground);
-  font-size: 11px;
+  font-size: 12px;
   transition: border-color 200ms ease, color 200ms ease;
 }
 

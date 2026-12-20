@@ -8,7 +8,7 @@ A catalog of React components and agent skills, with a public registry for the s
 2. Run `npm install`.
 3. Run `npm run dev` and open `http://localhost:3000`.
 
-No environment variables are needed. Set `NEXT_PUBLIC_SITE_URL` to the deployed origin (default `https://fluen.dev`). It is used in install commands and metadata.
+No environment variables are needed. Set `NEXT_PUBLIC_SITE_URL` to the deployed origin (default `https://fluen-marketplace-build.vercel.app`). It is used in install commands and metadata.
 
 ## What works and what does not
 
@@ -26,7 +26,7 @@ Each served item includes the source and the full MIT license text. List every n
 ## Installing a component
 
 ```bash
-npx shadcn add https://fluen.dev/api/registry/<name>.json
+npx shadcn add https://fluen-marketplace-build.vercel.app/api/registry/<name>.json
 ```
 
 The index is at `/api/registry`.

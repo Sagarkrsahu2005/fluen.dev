@@ -7,7 +7,7 @@ type: "skill"
 category: "Motion"
 framework: "React"
 dependencies: []
-free: false
+free: true
 version: "1.0.0"
 license: "MIT"
 source: "Fluen original"

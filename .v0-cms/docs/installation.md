@@ -12,7 +12,7 @@ order: 2
 Each free component has a registry URL. Run the command shown on its page:
 
 ```bash
-npx shadcn add https://fluen.dev/api/registry/<name>.json
+npx shadcn add https://fluen-marketplace-build.vercel.app/api/registry/<name>.json
 ```
 
 The CLI writes `components/fluen/<name>.tsx` and `components/fluen/<name>.LICENSE`, and installs any listed dependencies. Your project needs a `components.json` file. Run `npx shadcn init` first if it has none.

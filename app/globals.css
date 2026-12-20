@@ -7,8 +7,9 @@
   --on-accent:#111210;      /* text on lime and on light grounds */
   /* Text: three steps, all at least 4.5:1 on --background */
   --fg:var(--foreground); --fg-muted:#B5B6AE; --fg-subtle:#8D8E86; --muted:var(--fg-subtle);
-  /* Surfaces and lines */
-  --line:#353630; --surface:#191a17;
+  /* Surfaces, darkest to lightest. Lines: default and strong (inputs, hover). */
+  --surface-sunken:#121310; --surface:#171815; --surface-raised:#1c1d19;
+  --line:#353630; --line-strong:#4a4b43; --scrim:#090a08d9;
   --brand-background:var(--background); --brand-foreground:var(--foreground); --brand-accent:var(--accent);
   /* Motion: one shared ease-out curve */
   --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
