@@ -4,6 +4,7 @@ import { useRef, type ComponentType } from 'react'
 import { MagneticButton } from '@/registry/fluen/magnetic-button'
 import { BlurNavigation } from '@/registry/fluen/blur-navigation'
 import { TextReveal } from '@/registry/fluen/text-reveal'
+import { TickerRow } from '@/registry/fluen/ticker-row'
 
 // One demo per registry component. `variant` is 'card' in the gallery and 'page' on the item page.
 // Demos use the real components with their default styles; they show placeholder shapes, not invented content.
@@ -35,8 +36,19 @@ function TextRevealDemo({ variant }: DemoProps) {
   )
 }
 
+const tickerItems = ['Magnetic Button', 'Blur Navigation', 'Text Reveal', 'Ticker Row', 'Focus Input'].map((name) => <span className="demo-ticker-item">{name}</span>)
+
+function TickerRowDemo({ variant }: DemoProps) {
+  return (
+    <div className="demo-center demo-wide">
+      <TickerRow items={tickerItems} label="Fluen components" play={variant === 'card' ? 'hover' : 'auto'} />
+    </div>
+  )
+}
+
 export const demos: Record<string, ComponentType<DemoProps>> = {
   'magnetic-button': MagneticButtonDemo,
   'blur-navigation': BlurNavigationDemo,
   'text-reveal': TextRevealDemo,
+  'ticker-row': TickerRowDemo,
 }
