@@ -9,7 +9,7 @@ import { installCommand } from '@/lib/site'
 import { FluenLogo } from './fluen-mark'
 import { ItemPreview } from './item-preview'
 import { HomeBento } from './home-bento'
-import { HomeShowcase, type RegistryExcerpt } from './home-showcase'
+import { HomeScenes, type RegistryExcerpt } from './scenes/home-scenes'
 import { CopyButton } from './copy-button'
 import { useDevFixture, DevDataToggle } from './dev-fixtures'
 
@@ -151,7 +151,7 @@ function HomeView({ entries, registry }: { entries: Entry[]; registry: RegistryE
         <div className="market-hero-actions"><Link className="market-primary-button" href="/components">Browse components <ArrowRight size={15} /></Link><Link className="market-secondary-button" href="/docs">Read the docs <ArrowUpRight size={15} /></Link></div>
       </div>
     </section>
-    {components.length > 0 && <section className="market-section is-showcase" aria-labelledby="showcase-title"><SectionHeading eyebrow="HOW IT WORKS" title="From the registry to your app" titleId="showcase-title" /><HomeShowcase components={components} skills={skills} registry={registry} /></section>}
+    {components.length > 0 && <section className="market-section is-showcase" aria-labelledby="showcase-title"><SectionHeading eyebrow="HOW IT WORKS" title="From the registry to your app" titleId="showcase-title" /><HomeScenes components={components} skills={skills} registry={registry} /></section>}
     <section className="market-section"><SectionHeading eyebrow={plural(components.length, 'component', 'components').toUpperCase()} title="Components" href={components.length ? "/components" : undefined} link="View all components" />{components.length ? <HomeBento components={components} /> : <p className="market-empty">No components are published yet.</p>}</section>
     <section className="market-section"><SectionHeading eyebrow={`${skills.length} PUBLISHED`} title="Agent skills" href="/skills" /><CatalogGrid entries={skills.slice(0, 4)} empty="No skills are published yet." /></section>
     <Footer />

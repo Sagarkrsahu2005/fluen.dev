@@ -15,6 +15,11 @@
   --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
   /* Section reveals (home bento): one entrance per tile, 8px rise. Lead tile 300ms, others 280 or 260. */
   --dur-reveal-lead:300ms; --dur-reveal:280ms; --dur-reveal-minor:260ms; --reveal-rise:8px;
+  /* Corner radii, the only place they are set. Nested corners: inner = outer minus the padding between them. */
+  --radius-tile:24px;     /* bento tiles, large cards */
+  --radius-panel:14px;    /* browser windows, terminals, code blocks, cards inside scenes */
+  --radius-control:10px;  /* buttons, inputs, tags, copy buttons */
+  --radius-pill:9999px;   /* chips and badges */
   --font-sans:var(--font-geist-sans),Arial,sans-serif; --font-mono:var(--font-geist-mono),monospace;
 }
 @theme inline {
