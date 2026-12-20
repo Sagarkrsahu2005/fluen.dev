@@ -1,0 +1,13 @@
+{
+  "name": "fluen",
+  "version": "0.1.0",
+  "description": "Install free components from the Fluen registry",
+  "type": "module",
+  "bin": {
+    "fluen": "./bin/fluen.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
