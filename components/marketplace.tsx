@@ -177,7 +177,7 @@ function GalleryView({ entries, type }: { entries: Entry[]; type: GalleryType })
   const title = type === 'component' ? 'Components' : 'Skills'
   return <main className="market-main market-gallery-page">
     <div className="gallery-page-heading">
-      <div><span className="market-overline"><i /> FLUEN / {title.toUpperCase()}</span><h1>{title}<em>.</em></h1><p>{type === 'component' ? 'Each component has a live preview, a dependency list and a license. Free ones install with the shadcn CLI.' : 'Each skill is one SKILL.md file that tells a coding agent how to do one task. Copy a free skill into your agent\'s skills folder.'}</p></div>
+      <div><span className="market-overline"><i /> FLUEN / {title.toUpperCase()}</span><h1>{title}</h1><p>{type === 'component' ? 'Each component has a live preview, a dependency list and a license. Free ones install with the shadcn CLI.' : 'Each skill is one SKILL.md file that tells a coding agent how to do one task. Copy a free skill into your agent\'s skills folder.'}</p></div>
       <button className="gallery-shortcut" onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT))}><Search size={14} /> Search everything <kbd>⌘K</kbd></button>
     </div>
     <div className="gallery-layout">

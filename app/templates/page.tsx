@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Templates', description: 'Templates 
 
 export default async function TemplatesPage() {
   return <div className="market-shell"><MarketplaceHeader entries={await getPublishedCatalog()} />
-    <main className="market-main coming-soon"><span className="market-overline"><i /> TEMPLATES</span><h1>Coming soon</h1><p>No templates are published yet.</p></main>
+    <main className="market-main coming-soon"><span className="market-overline"><i /> TEMPLATES</span><h1>Templates</h1><p>Coming soon. No templates are published yet.</p></main>
     <Footer />
   </div>
 }
