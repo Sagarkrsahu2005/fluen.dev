@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, Check, Copy, Menu, Search, X } from 'lucide-r
 import type { CatalogEntry } from '@/lib/catalog'
 import { installCommand } from '@/lib/site'
 import { FluenLogo } from './fluen-mark'
+import { PushButton } from './push-button'
 import { ItemPreview } from './item-preview'
 import { HomeBento } from './home-bento'
 import { HomeScenes, type RegistryExcerpt } from './scenes/home-scenes'
@@ -148,7 +149,7 @@ function HomeView({ entries, registry }: { entries: Entry[]; registry: RegistryE
         <span className="market-overline"><i /> FLUEN / REACT</span>
         <h1>React components<br />with <em>motion.</em></h1>
         <p>{plural(components.length, 'component', 'components')} and {plural(skills.length, 'agent skill', 'agent skills')}. Each component page lists its dependencies and license. Free components install with <code>npx shadcn add</code>.</p>
-        <div className="market-hero-actions"><Link className="market-primary-button" href="/components">Browse components <ArrowRight size={15} /></Link><Link className="market-secondary-button" href="/docs">Read the docs <ArrowUpRight size={15} /></Link></div>
+        <div className="market-hero-actions"><PushButton href="/components" icon={<ArrowRight size={15} />}>Browse components</PushButton><PushButton href="/docs" variant="secondary" icon={<ArrowUpRight size={15} />}>Read the docs</PushButton></div>
       </div>
     </section>
     {components.length > 0 && <section className="market-section is-showcase" aria-labelledby="showcase-title"><SectionHeading eyebrow="HOW IT WORKS" title="From the registry to your app" titleId="showcase-title" /><HomeScenes components={components} skills={skills} registry={registry} /></section>}

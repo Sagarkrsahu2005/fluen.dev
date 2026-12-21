@@ -1,0 +1,65 @@
+/* Push button. The link is the base (the key's side, a darker step of the face colour); the face sits
+   4px above it. Hover lifts the face 1px, press sets it 3px down onto the base. Only the face's
+   transform moves, so the button's box, and the layout around it, never changes. */
+.push-button {
+  --push-depth: 4px;
+  --push-face: var(--accent);
+  --push-base: color-mix(in srgb, var(--accent) 42%, #111210);
+  --push-ink: var(--on-accent);
+  --push-edge: transparent;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  padding-top: var(--push-depth);
+  border-radius: var(--radius-control);
+  -webkit-tap-highlight-color: transparent;
+}
+/* The base: a rounded shape the same size as the face, sitting depth px lower. */
+.push-button::before {
+  content: '';
+  position: absolute;
+  inset: var(--push-depth) 0 0;
+  z-index: -1;
+  border-radius: var(--radius-control);
+  background: var(--push-base);
+}
+.push-button.is-secondary {
+  --push-face: var(--surface-raised);
+  --push-base: var(--line);
+  --push-ink: var(--fg);
+  --push-edge: var(--line-strong);
+}
+.push-button-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 0 16px;
+  border: 1px solid var(--push-edge);
+  border-radius: var(--radius-control);
+  background: var(--push-face);
+  color: var(--push-ink);
+  font-size: 12px;
+  font-weight: 650;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  transform: translateY(calc(var(--push-depth) * -1));
+  transition: transform 160ms var(--ease-out), filter 160ms ease;
+}
+.push-button.is-secondary .push-button-face { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); }
+.push-button-icon { display: inline-flex; transition: transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .push-button:hover .push-button-face { transform: translateY(calc(var(--push-depth) * -1 - 1px)); }
+  .push-button:hover .push-button-icon { transform: translateX(2px); }
+  .push-button.is-secondary:hover .push-button-icon { transform: translate(2px, -2px); }
+}
+/* Press: quick down, so the click answers at once; release uses the 160ms above. */
+.push-button:active .push-button-face { transform: translateY(-1px); transition-duration: 80ms; }
+.push-button:focus-visible { outline: none; }
+.push-button:focus-visible .push-button-face { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .push-button-face, .push-button-icon,
+  .push-button:hover .push-button-face, .push-button:hover .push-button-icon,
+  .push-button:active .push-button-face { transform: translateY(calc(var(--push-depth) * -1)); transition: filter 120ms ease; }
+  .push-button-icon, .push-button:hover .push-button-icon { transform: none; }
+  .push-button:active .push-button-face { filter: brightness(0.88); }
+}
