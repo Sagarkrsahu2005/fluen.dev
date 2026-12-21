@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { SITE_URL } from '@/lib/site'
+import { DevAgentation } from '@/components/dev-agentation'
 import './globals.css'
 import './marketplace.css'
 import './brand.css'
@@ -48,5 +49,5 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className="bg-background" data-scroll-behavior="smooth"><body className={`${geist.variable} ${geistMono.variable} antialiased`}>{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en" className="bg-background" data-scroll-behavior="smooth"><body className={`${geist.variable} ${geistMono.variable} antialiased`}>{children}{process.env.NODE_ENV === 'production' && <Analytics />}{process.env.NODE_ENV === 'development' && <DevAgentation />}</body></html>
 }
